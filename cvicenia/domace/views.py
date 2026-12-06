@@ -50,3 +50,5 @@ def du3_teplota(request):
         "hodnota": hodnota,
         "smer": smer,
     })
+def du_index(request):
+    return render(request, "domace/du_index.html")

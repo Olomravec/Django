@@ -1,0 +1,11 @@
+body{
+    background-color: bisque;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+h1{
+    color: black;
+}
+a{
+    color: gray;
+    text-decoration: none;
+}
