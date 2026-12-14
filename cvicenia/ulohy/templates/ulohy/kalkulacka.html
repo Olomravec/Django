@@ -4,19 +4,22 @@
 <h1>Súčet dvoch čísel</h1>
 <form method = "post">
      {% csrf_token %}
-    <input type = "number" name="a" required>
+    <input type = "number" name="a" required step="any">
     <select value = "znamienko" name="znamienko">
         <option value = "*">*</option>
         <option value = "+">+</option>
         <option value = "-">-</option>
+        <option value = "/">/</option>
+        <option value = "%">%</option>
+        <option value = "//">//</option>
     </select>
-    <input type="number" name="b" required>
+    <input type="number" name="b" required step="any">
     <button>Vypočítať</button>
 </form>
 <br>
 {% if vysledok != None %}
 <div class="alert alert-dark" role="alert">
-    <p>Výsledok je {{ vysledok }} </p>
+    <p>Si {{ vysledok }} </p>
 </div> 
 
 

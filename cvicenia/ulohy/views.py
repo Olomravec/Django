@@ -26,22 +26,28 @@ def pozdrav(request):
 def sucet(request):
     vysledok = None
     if request.method == "POST":
-        a = int(request.POST["a"])
-        b = int(request.POST["b"])
+        a = float(request.POST["a"])
+        b = float(request.POST["b"])
         vysledok = a + b
     return render(request,"ulohy/sucet.html",{"vysledok": vysledok})
 def kalkulacka(request):
     vysledok = None
     if request.method == "POST":
-        a = int(request.POST["a"])
+        a = float(request.POST["a"])
         znamienko = (request.POST["znamienko"])
-        b = int(request.POST["b"])
+        b = float(request.POST["b"])
         if znamienko == "+":
-            vysledok = int(a) + int(b) 
+            vysledok = (a) + (b) 
         if znamienko == "-":
-            vysledok = int(a) - int(b)
+            vysledok = (a) - (b)
         if znamienko == "*":
-            vysledok = int(a) * int(b) 
+            vysledok = (a) * (b) 
+        if znamienko == "/":
+            vysledok = (a) / (b)
+        if znamienko == "%":
+            vysledok = (a) % (b)
+        if znamienko == "//":
+            vysledok = (a) // (b)
     return render(request,"ulohy/kalkulacka.html",{"vysledok": vysledok})
 def obdlznik(request):
     obsah = None
@@ -57,3 +63,20 @@ def index(request):
 
     return render( request, "ulohy/index.html",)
 
+def bmi(request):
+    bmi = None
+    stav = None
+    if request.method == "POST":
+        vaha = float(request.POST["vaha"])
+        vyska = float(request.POST["vyska"])
+        vyska = vyska / 100
+        bmi = round(vaha / (vyska ** 2),2)
+        if bmi < 18.5:
+            stav = "Nažuj sa"
+        if bmi > 18.5 and bmi < 24.9:
+            stav = "Si v chille"
+        if bmi > 24.9 and bmi < 29.9:
+            stav = "Pomalu na čase začať chodiť do fitka"
+        if bmi >29.9:
+            stav = "Moiko uz nebulkuj"
+    return render(request,"ulohy/bmi.html",{"bmi": bmi , "stav": stav})        

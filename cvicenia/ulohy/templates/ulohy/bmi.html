@@ -1,0 +1,16 @@
+{% extends "ulohy/base.html" %}
+{% block titulok %}BMI{% endblock %}
+{% block obsah %}
+<form method = "post">
+    {% csrf_token %}
+    <p> zadaj váhu (kg)<input type="number" name="vaha" required step="any"><p>
+    <p> zadaj výšku(cm)<input type="number" name="vyska" required step="any"><p>
+    <p><button> nga</button></p>
+    {% if stav != None %}
+    <div class="alert alert-dark" role="alert">
+        <p>{{ stav }} </p> 
+        <p>{{ bmi }} </p> 
+    </div> 
+</form>
+    {% endif %}
+{% endblock %}
